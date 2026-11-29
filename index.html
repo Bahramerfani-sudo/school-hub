@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="School Hub – Noten, Stundenplan, gelbe Karten, Joker, Hausaufgaben und Prüfungen. Lokal gespeichert, offline nutzbar." />
+    <meta name="theme-color" content="#f4f5f7" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="School Hub" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>School Hub</title>
+    <script>
+      // Design vor dem ersten Rendern setzen (verhindert Aufblitzen im Dark Mode)
+      (function () {
+        try {
+          var raw = localStorage.getItem('school-hub-theme');
+          var t = raw ? JSON.parse(raw) : { theme: 'system', accent: 'blue' };
+          var dark = t.theme === 'dark' || (t.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add('dark');
+          root.setAttribute('data-accent', t.accent || 'blue');
+          if (t.reduceMotion) root.classList.add('reduce-motion');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>School Hub benötigt JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

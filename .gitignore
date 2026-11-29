@@ -1,0 +1,24 @@
+# Abhängigkeiten & Build
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Tests
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# System & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Lokale Umgebungsdateien
+.env
+.env.*
+!.env.example
